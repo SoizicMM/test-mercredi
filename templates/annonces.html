@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="max-w-7xl mx-auto mt-10 px-4">
+
+    <h2 class="text-3xl font-bold mb-8">Toutes les annonces</h2>
+
+    {% if annonces %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for annonce in annonces %}
+            <!-- Chaque carte est un lien vers /annonce/<id> -->
+            <a href="{{ url_for('annonce', id=annonce._id) }}"
+               class="bg-white/5 rounded-xl overflow-hidden hover:bg-white/10 hover:scale-[1.02] transition-all duration-200 flex flex-col">
+
+                <!-- Image -->
+                <img src="{{ annonce.img }}"
+                     alt="{{ annonce.titre }}"
+                     class="w-full h-48 object-cover">
+
+                <!-- Texte -->
+                <div class="p-4 flex flex-col gap-2">
+                    <h3 class="text-xl font-semibold">{{ annonce.titre }}</h3>
+                    <p class="text-gray-400 text-sm">
+                        <!-- On coupe la description à 80 caractères pour la carte -->
+                        {{ annonce.description[:80] }}...
+                    </p>
+                    <span class="text-sm text-yellow-400 mt-auto font-medium">Voir l'annonce →</span>
+                </div>
+
+            </a>
+        {% endfor %}
+        </div>
+
+    {% else %}
+        <p class="text-gray-400 italic">Aucune annonce pour le moment.</p>
+    {% endif %}
+
+</main>
+{% endblock %}

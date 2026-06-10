@@ -1,0 +1,30 @@
+{% extends 'admin/back_base.html' %}
+
+{% block content %}
+<!-- Message d'erreur-->
+{% if erreur %}
+<p class="text-red-700 text-center text-lg pt-2"><strong>Erreur :</strong> {{erreur}}</p>
+{% endif %}
+
+<!-- Formulaire -->
+<div class="flex items-center justify-center pt-10 ">
+    <form method="POST" action="" class="bg-purple-50 p-8 rounded shadow-md border border-purple-200">
+        <div class="mb-6">
+            <label for="nom" class="block mb-2">Nom :</label>
+            <input name="nom" type="text" value="{{utils['nom']}}" class="p-2 leading-tight shadow border border-gray-400 rounded appearance-none w-[110%] focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="mb-6">
+            <label for="role" class="block mb-2">Role :</label>
+            <input name="role" type="text" value="{{utils['role']}}" class="p-2 leading-tight shadow border border-gray-400 rounded appearance-none w-[110%] focus:outline-none focus:shadow-outline">
+        </div>
+        
+        <!-- FAIRE LE BOUTON -->
+        <div class="flex justify-center mt-4">
+            <button type="submit" class="bg-blue-500 py-2 px-4 rounded text-white font-bold hover:bg-blue-700 cursor-pointer">
+                Valider
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

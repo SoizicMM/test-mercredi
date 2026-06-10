@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clair Obscur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="../static/back_style.css">
+    <script defer src="../static/script.js"></script>
+</head>
+<body class="bg-[#EDE4D3] text-[#393939] p-6">   
+    <header class="text-[#6d403a]">
+        <section class="flex justify-between">
+            <div class="flex justify-start space-x-4">
+                <img src="../static/images/logo_co_back2.png" class="w-48 h-auto">
+                <div class="pt-4">
+                    <h1 class="text-4xl font-bold">Clair Obscur</h1>
+                    <p class="text-xl font-semibold">Expédition 33</p>
+                </div>
+            </div>
+<!-- Menu-->
+        <nav>
+            <ul class="flex space-x-10 text-lg font-semibold">
+                <li><a href="/">Accueil</a></li>
+                {% if session['util'] %}
+                <li><a href="/logout">Se Déconnecter</a></li>
+                {% else %}
+                <li><a href="/login">Se Connecter</a></li>
+                <li><a href="/register">S'enregistrer</a></li>
+                {% endif %}
+            </ul>
+            <!-- ETAPE 1 :  SOUS MENU -->
+            {% if session['util'] %}
+              <div class="nav-profil" id="menuProfil">
+                <a href="" class="lien-nav declencheur-profil">
+                  <span class="icone-profil">👤</span> Mon Profil
+                  <span class="chevron">▾</span>
+                </a>
+                <div class="menu-deroulant" id="menuDeroulant">
+                  <a href="">
+                    <span>⚙️</span> Mon Compte
+                  </a>
+                  <a href="">
+                    <span>👥</span> Ma Team
+                  </a>
+                  <a href="">
+                    <span>🖼️</span> Mon Avatar
+                  </a>
+                </div>
+              </div>
+            {% endif %}
+            <!-- FIN ETAPE 1-->
+        </nav>
+        </section>
+        <div class="ligne_menu"></div>       
+    </header>
+
+    <!-- Menu de catégories a administrer -->
+    <nav class="pl-6 py-4">
+        <ul class="flex space-x-6 text-xl font-semibold">
+            <li class="hover:text-[#6d403a]"><a href="/admin/utilisateurs">Utilisateurs</a></li>
+            <li class="hover:text-[#6d403a]"><a href="">Annonces</a></li>
+            <li class="hover:text-[#6d403a]"><a href="">Commentaires</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <footer>
+
+    </footer>
+</body>
+</html>

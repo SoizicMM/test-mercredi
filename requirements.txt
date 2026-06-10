@@ -1,0 +1,7 @@
+flask
+gunicorn
+requests
+jinja2
+pymongo
+dnspython
+bcrypt

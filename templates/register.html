@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Message d'erreur-->
+{% if erreur %}
+<p class="text-red-700 text-center text-lg pt-2"><strong>Erreur :</strong> {{erreur}}</p>
+{% endif %}
+*
+<!-- Formulaire -->
+<div class="flex items-center justify-center pt-10 ">
+    <form method="POST" action="{{ url_for('register')}}" class="bg-purple-50 p-8 rounded shadow-md border border-purple-200">
+        <div class="mb-6">
+            <label for="utilisateur" class="block mb-2">Utilisateur :</label>
+            <input name="utilisateur" type="text" placeholder="Nom de l'utilisateur" class="p-2 leading-tight shadow border border-gray-400 rounded appearance-none w-[110%] focus:outline-none focus:shadow-outline">
+        </div>
+        <div class="mb-6">
+            <label for="mot_de_passe" class="block mb-2">Mot de passe : </label>
+            <input name="mot_de_passe" type="password" placeholder="Mot de passe" class="p-2 leading-tight shadow border border-gray-400 rounded appearance-none w-[110%] focus:outline-none focus:shadow-outline">
+        </div>
+        <div>
+            <label for="verif_mot_de_passe" class="block mb-2"> Confirmer le mot de passe : </label>
+            <input name="verif_mot_de_passe" type="password" placeholder="Confirmer le mot de passe" class="p-2 leading-tight shadow border border-gray-400 rounded appearance-none w-[110%] focus:outline-none focus:shadow-outline">
+        </div>
+        <!-- FAIRE LE BOUTON -->
+        <div class="flex justify-center mt-4">
+            <button type="submit" class="bg-blue-500 py-2 px-4 rounded text-white font-bold hover:bg-blue-700 cursor-pointer">
+                Créer un compte
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

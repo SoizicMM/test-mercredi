@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="max-w-3xl mx-auto mt-10 px-4">
+    <h2 class="text-3xl font-bold mb-8">Mes Favoris ⭐</h2>
+
+    {% if annonces %}
+        <div class="flex flex-col gap-6">
+        {% for annonce in annonces %}
+            <a href="{{ url_for('annonce', id=annonce._id) }}"
+               class="flex gap-4 bg-white/5 rounded-xl p-4 hover:bg-white/10 transition">
+                <img src="{{ annonce.image }}" class="w-32 h-24 object-cover rounded-lg">
+                <div>
+                    <h3 class="text-xl font-semibold">{{ annonce.titre }}</h3>
+                    <p class="text-gray-400 mt-1 text-sm">{{ annonce.description[:100] }}...</p>
+                </div>
+            </a>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-gray-400 italic">Tu n'as pas encore de favoris.</p>
+    {% endif %}
+</main>
+{% endblock %}
+```
+
+---
+
+# 📌 Résumé de ce qui se passe
+```
+Utilisateur visite /annonce/<id>
+  → Flask cherche l'annonce dans MongoDB
+  → Flask vérifie si l'id est dans la liste "favoris" de l'utilisateur
+  → Affiche le bon bouton (★ ou ☆)
+
+Utilisateur clique sur le bouton
+  → POST vers /favori/<id>
+  → Flask utilise $push ou $pull pour modifier la liste dans MongoDB
+  → Redirect vers l'annonce (le bouton change d'état)
+

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="max-w-3xl mx-auto mt-10 px-4">
+
+    <!-- Titre -->
+    <h2 class="text-4xl font-bold mb-6">{{ annonce.titre }}</h2>
+
+    <!-- Image -->
+    <div class="rounded-xl overflow-hidden shadow-lg mb-6">
+        <img src="{{ annonce.img }}" alt="{{ annonce.titre }}" class="w-full object-cover max-h-96">
+    </div>
+
+    <!-- Description -->
+    <p class="text-lg leading-relaxed mb-8">{{ annonce.description }}</p>
+
+    <!-- Bouton Favori -->
+    {% if session['util'] %}
+        <form method="POST" action="{{ url_for('toggle_favori', id=annonce._id) }}">
+            {% if est_en_favori %}
+                <button type="submit"
+                    class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-6 rounded-full cursor-pointer transition">
+                    ★ Retirer des favoris
+                </button>
+            {% else %}
+                <button type="submit"
+                    class="bg-gray-700 hover:bg-yellow-400 hover:text-black text-white font-bold py-2 px-6 rounded-full cursor-pointer transition">
+                    ☆ Ajouter aux favoris
+                </button>
+            {% endif %}
+        </form>
+    {% else %}
+        <p class="text-gray-400 italic">
+            <a href="{{ url_for('login') }}" class="underline hover:text-white">Connecte-toi</a> pour ajouter aux favoris.
+        </p>
+    {% endif %}
+
+</main>
+{% endblock %}

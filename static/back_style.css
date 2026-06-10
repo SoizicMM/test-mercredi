@@ -1,0 +1,22 @@
+/* Effet ligne nette avec glow */
+/** ligne nette : **/
+.ligne_menu{
+    position: relative;
+    width: 90%;
+    height: 1.5px;
+    margin: 24px auto;
+    background: #7c4b45;
+    border-radius: 999px;
+}
+
+/** Glow de la ligne : **/
+.ligne_menu::after{
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: #7c4b45;
+    border-radius: 999px;
+    filter : blur(6px);
+    opacity: 0.6;
+    z-index: -1;
+}

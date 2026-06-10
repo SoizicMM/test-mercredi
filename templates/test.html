@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section>
+  {% for test in test %}
+    <article>
+      <h2 class="text-center">{{test['phrase']}}</h2>
+    </article>
+  {% endfor %}  
+</section>
+
+{% endblock %}

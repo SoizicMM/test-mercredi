@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <main>
+        <section class="md:flex md:justify-around md:space-x-6 lg:space-x-12 px-12 lg:px-24">
+        <!-- Texte 1 -->
+        <div class="sm:text-center lg:text-right pt-12 font-semibold text-md lg:text-lg xl:text-xl lg:w-1/3">
+            <p>Dans l’ombre des ruines oubliées, quelque chose attend.</p>
+            <p>Un monde brisé, silencieux… mais encore vivant.</p>
+            <br>
+            <p>Chaque lumière cache un secret.</p>
+            <p>Chaque porte entrouverte mène à un choix.</p>
+            <p>Et derrière les échos du passé, une présence vous observe.</p>
+            <br>
+            <p>Explorez des lieux abandonnés, percez les mystères enfouis et avancez<br> entre lumière et obscurité dans une aventure où rien n’est totalement réel.</p>
+            <br>
+            <p>Le voyage commence ici.</p>
+         </div>
+        <!-- Diaporama -->
+        <div class="diaporama lg:w-1/3">
+            <img src="../static/images/clair1.jpg" alt="image 1" class="active">
+            <img src="../static/images/clair2.jpg" alt="image 2">
+            <img src="../static/images/clair3.jpg" alt="image 3">
+            <img src="../static/images/clair4.jpg" alt="image 4">
+        </div>
+        <!-- Texte 2 -->
+        <div class="hidden lg:block pt-12 font-semibold text-xl w-1/3">
+            <p>Entre rêve et cauchemar, le voile se déchire peu à peu.</p>
+            <p>Le monde que vous traversez n’obéit plus aux règles de la lumière.</p>
+            <br>
+            <p>Des silhouettes apparaissent dans le brouillard.</p>
+            <p>Des souvenirs oubliés refont surface.</p>
+            <p>Et chaque pas vous rapproche d’une vérité que certains auraient préféré <br>laisser dans l’obscurité.</p>
+            <br>
+            <p>Osez avancer là où le silence murmure encore.</p>
+            <p>Car dans Clair Obscur, la lumière n’existe jamais sans ses ténèbres.</p>
+        </div>
+        </section>
+
+
+        <!-- EN DESSOUS -->
+         <section class="py-20">
+  <div class="px-12">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+
+      <!-- Carte 1 -->
+      <div class="relative bg-[#151922] border border-[#d4a43c] rounded-2xl p-10 text-center
+                  shadow-[0_0_25px_rgba(212,164,60,0.25)]
+                  hover:scale-105 transition duration-300 overflow-hidden">
+
+        <!-- Effet doré -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#d4a43c]/10 to-transparent pointer-events-none"></div>
+
+        <!-- Icône -->
+        <div class="flex justify-center mb-8">
+          <img src="../static/images/exploration.png" class="w-20 h-20 object-contain">
+        </div>
+
+        <!-- Titre -->
+        <h3 class="text-5xl text-[#d4a43c] mb-6 tracking-wide"
+            style="font-family: 'Cinzel', serif;">
+          Exploration
+        </h3>
+
+        <!-- Trait -->
+        <div class="flex items-center justify-center mb-8">
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+
+          <div class="w-2 h-2 bg-[#d4a43c] rotate-45 mx-3"></div>
+
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+        </div>
+
+        <!-- Texte -->
+        <p class="text-[#f3d38b] leading-loose text-lg">
+          Traversez des lieux abandonnés où chaque couloir,
+          chaque lumière et chaque silence cachent un secret oublié.
+        </p>
+      </div>
+
+      <!-- Carte 2 -->
+      <div class="relative bg-[#151922] border border-[#d4a43c] rounded-2xl p-10 text-center
+                  shadow-[0_0_25px_rgba(212,164,60,0.25)]
+                  hover:scale-105 transition duration-300 overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-b from-[#d4a43c]/10 to-transparent pointer-events-none"></div>
+
+        <div class="flex justify-center mb-8">
+          <img src="../static/images/mystere.png" class="w-20 h-20 object-contain">
+        </div>
+
+        <h3 class="text-5xl text-[#d4a43c] mb-6 tracking-wide"
+            style="font-family: 'Cinzel', serif;">
+          Mystères
+        </h3>
+
+        <div class="flex items-center justify-center mb-8">
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+
+          <div class="w-2 h-2 bg-[#d4a43c] rotate-45 mx-3"></div>
+
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+        </div>
+
+        <p class="text-[#f3d38b] leading-loose text-lg">
+          Découvrez les fragments d’une histoire ancienne
+          et percez les vérités enfouies dans l’obscurité.
+        </p>
+      </div>
+
+      <!-- Carte 3 -->
+      <div class="relative bg-[#151922] border border-[#d4a43c] rounded-2xl p-10 text-center
+                  shadow-[0_0_25px_rgba(212,164,60,0.25)]
+                  hover:scale-105 transition duration-300 overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-b from-[#d4a43c]/10 to-transparent pointer-events-none"></div>
+
+        <div class="flex justify-center mb-8">
+          <img src="../static/images/survie.png" class="w-20 h-20 object-contain">
+        </div>
+
+        <h3 class="text-5xl text-[#d4a43c] mb-6 tracking-wide"
+            style="font-family: 'Cinzel', serif;">
+          Survie
+        </h3>
+
+        <div class="flex items-center justify-center mb-8">
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+
+          <div class="w-2 h-2 bg-[#d4a43c] rotate-45 mx-3"></div>
+
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+        </div>
+
+        <p class="text-[#f3d38b] leading-loose text-lg">
+          Chaque décision compte dans un monde instable
+          où la lumière protège autant qu’elle condamne.
+        </p>
+      </div>
+
+      <!-- Carte 4 -->
+      <div class="relative bg-[#151922] border border-[#d4a43c] rounded-2xl p-10 text-center
+                  shadow-[0_0_25px_rgba(212,164,60,0.25)]
+                  hover:scale-105 transition duration-300 overflow-hidden">
+
+        <div class="absolute inset-0 bg-gradient-to-b from-[#d4a43c]/10 to-transparent pointer-events-none"></div>
+
+        <div class="flex justify-center mb-8">
+          <img src="../static/images/immersion.png" class="w-20 h-20 object-contain">
+        </div>
+
+        <h3 class="text-5xl text-[#d4a43c] mb-6 tracking-wide"
+            style="font-family: 'Cinzel', serif;">
+          Immersion
+        </h3>
+
+        <div class="flex items-center justify-center mb-8">
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+
+          <div class="w-2 h-2 bg-[#d4a43c] rotate-45 mx-3"></div>
+
+          <div class="w-20 h-[1px] bg-[#d4a43c]/50"></div>
+        </div>
+
+        <p class="text-[#f3d38b] leading-loose text-lg">
+          Une ambiance sombre et cinématographique portée
+          par des paysages mystérieux et des échos du passé.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+    </main>
+{% endblock %}
